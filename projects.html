@@ -95,22 +95,25 @@ data into and out of the network.
 <p>
 I built an open flow that goes from a trained model to a SKY130 netlist, places it with OpenROAD,
 simulates it at gate level on real test images, and derives area and energy from the recorded
-switching activity. It also checks that the gate-level netlist reproduces the software model
-bit for bit (49/50 test images correct, the same answers as the software).
+switching activity. On 50 test images, the gate-level netlist gives the same class as the software model
+(49 of 50 correct). This is a simulation check, not an equivalence proof.
 </p>
 <table class="specs">
   <tr><th>Full design</th><td>2&nbsp;000 gates, 2&nbsp;368-bit input register and vote-counting head:
-      78&nbsp;099&nbsp;&micro;m&sup2;, 3.1&nbsp;nJ per inference at 50&nbsp;MHz.</td></tr>
+      78&nbsp;099&nbsp;&micro;m&sup2;, 3.1&nbsp;nJ per inference at 50&nbsp;MHz. An inference takes 77 cycles,
+      74 of them to load the image over a 32-bit port.</td></tr>
   <tr><th>Where the power goes</th><td>84&nbsp;% in flip-flops, mostly the input register (clocked every
-      cycle, no clock gating). The gates themselves are small: about 12&nbsp;&micro;m&sup2; each.</td></tr>
-  <tr><th>Output head</th><td>About 60&nbsp;000&nbsp;&micro;m&sup2; to count 2&nbsp;000 votes into
-      10 classes, exact on 199/199 test vectors.</td></tr>
+      cycle, no clock gating). This share depends on the 32-bit loading scheme and would fall with clock
+      gating, which is not measured yet.</td></tr>
+  <tr><th>Output head</th><td>About 60&nbsp;000&nbsp;&micro;m&sup2; when synthesized on its own, to count 2&nbsp;000 votes into
+      10 classes; exact on 199/199 test vectors. Separate run: not additive with the full-design area.</td></tr>
   <tr><th>Negative results</th><td>A wire-length penalty during training makes real wires longer,
       not shorter; fewer voters per class costs accuracy; 3-input majority gates are not better than
       2-input gates; dominance-tree networks tie at best with a narrower dense network.</td></tr>
 </table>
 <p class="note">Single training seed, accuracy below the state of the art, and power without routed
-wire parasitics: the energy figures are lower bounds.</p>
+wire parasitics: the energy figures are lower bounds. Correction, December 2026: an earlier version gave about
+12&nbsp;&micro;m&sup2; per gate; that figure averaged 20 cells, flip-flops included, and is withdrawn.</p>
 <p>
 Code, raw results and a claim-by-claim audit are on
 <a href="https://github.com/Badrodro/lgn-energy-sky130">GitHub</a>
@@ -127,7 +130,8 @@ saves enough bits over the best scalar format to be worth its decoder in hardwar
 <p>
 All linear layers of the transformer blocks are quantized by round-to-nearest (Viterbi for the
 trellis), without calibration data, and perplexity is measured on WikiText-2 and C4. Every scalar
-format is tested with and without a random Hadamard rotation. The decision rule was fixed before the
+format is tested with and without a random Hadamard rotation. A per-block scale search is used for
+Lloyd-Max and for one NVFP4 variant, not for INT4 and MXFP4. The decision rule was fixed before the
 runs: keep the trellis only if it saves at least 10&nbsp;% of the bits against the best scalar format,
 on every model and corpus.
 </p>
@@ -146,6 +150,6 @@ Code, raw results and analysis are on
 (Apache-2.0).
 </p>
 
-<footer>Last updated: October 2026.</footer>
+<footer>Last updated: December 2026.</footer>
 </body>
 </html>
