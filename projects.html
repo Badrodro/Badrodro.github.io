@@ -62,7 +62,7 @@ The source code and the verification and implementation scripts are on
   <tr><th>Mutation testing</th><td>8 bugs injected one at a time while the checks were written;
       each was caught by at least one check.</td></tr>
   <tr><th>Equivalence</th><td>VHDL and SystemVerilog versions proven equivalent with Yosys
-      (<code>equiv_make</code> / <code>equiv_induct</code>): 1794 / 1794 cells.</td></tr>
+      (<code>equiv_make</code> / <code>equiv_induct</code>): 1,794 / 1,794 cells.</td></tr>
   <tr><th>Simulation</th><td>Self-checking torture test passes in 197 cycles (GHDL).</td></tr>
   <tr><th>riscv-tests</th><td>40 <code>rv32ui</code> tests pass with random data-port wait states
       (<code>fence_i</code> and <code>ma_data</code> skipped: no self-modifying code, misaligned
@@ -77,9 +77,9 @@ correctness for all executions.</p>
   <tr><th>FPGA</th><td>Digilent Basys 3 (Artix-7 XC7A35T), Vivado 2024.2. Core alone, out of context:
       675 LUTs (44 as distributed RAM for the register file), 63 flip-flops, 100&nbsp;MHz met.
       Full board build: 751 LUTs, 127 flip-flops, 1 BRAM; misses 100&nbsp;MHz by 0.54&nbsp;ns
-      (about 95&nbsp;MHz). Not yet tested on a board.</td></tr>
+      (about 95&nbsp;MHz).</td></tr>
   <tr><th>SKY130 (GDSII)</th><td>LibreLane, sky130_fd_sc_hd (GDSII and LEF in the repository): power grid, clock tree, timing repair,
-      routing and sign-off. 0.223&nbsp;mm&sup2;, 13&nbsp;350 standard cells. DRC (Magic, KLayout),
+      routing and sign-off. 0.223&nbsp;mm&sup2;, 13,350 standard cells. DRC (Magic, KLayout),
       LVS and antenna checks clean.</td></tr>
   <tr><th>SKY130 timing</th><td>40&nbsp;MHz: setup met at the typical (+4.24&nbsp;ns) and fast
       corners, not met at the slow corner (&minus;4.85&nbsp;ns); hold met at every corner.
@@ -99,13 +99,13 @@ switching activity. On 50 test images, the gate-level netlist gives the same cla
 (49 of 50 correct). This is a simulation check, not an equivalence proof.
 </p>
 <table class="specs">
-  <tr><th>Full design</th><td>2&nbsp;000 gates, 2&nbsp;368-bit input register and vote-counting head:
-      78&nbsp;099&nbsp;&micro;m&sup2;, 3.1&nbsp;nJ per inference at 50&nbsp;MHz. An inference takes 77 cycles,
+  <tr><th>Full design</th><td>2,000 gates, 2,368-bit input register and vote-counting head:
+      78,099&nbsp;&micro;m&sup2;, 3.1&nbsp;nJ per inference at 50&nbsp;MHz. An inference takes 77 cycles,
       74 of them to load the image over a 32-bit port.</td></tr>
-  <tr><th>Where the power goes</th><td>84&nbsp;% in flip-flops, mostly the input register (clocked every
+  <tr><th>Where the power goes</th><td>84% in flip-flops, mostly the input register (clocked every
       cycle, no clock gating). This share depends on the 32-bit loading scheme and would fall with clock
       gating, which is not measured yet.</td></tr>
-  <tr><th>Output head</th><td>About 60&nbsp;000&nbsp;&micro;m&sup2; when synthesized on its own, to count 2&nbsp;000 votes into
+  <tr><th>Output head</th><td>About 60,000&nbsp;&micro;m&sup2; when synthesized on its own, to count 2,000 votes into
       10 classes; exact on 199/199 test vectors. Separate run: not additive with the full-design area.</td></tr>
   <tr><th>Negative results</th><td>A wire-length penalty during training makes real wires longer,
       not shorter; fewer voters per class costs accuracy; 3-input majority gates are not better than
@@ -132,13 +132,13 @@ All linear layers of the transformer blocks are quantized by round-to-nearest (V
 trellis), without calibration data, and perplexity is measured on WikiText-2 and C4. Every scalar
 format is tested with and without a random Hadamard rotation. A per-block scale search is used for
 Lloyd-Max and for one NVFP4 variant, not for INT4 and MXFP4. The decision rule was fixed before the
-runs: keep the trellis only if it saves at least 10&nbsp;% of the bits against the best scalar format,
+runs: keep the trellis only if it saves at least 10% of the bits against the best scalar format,
 on every model and corpus.
 </p>
 <table class="specs">
-  <tr><th>vs. NVFP4</th><td>The trellis reaches the same perplexity with 11&ndash;17&nbsp;% fewer bits.</td></tr>
-  <tr><th>vs. INT4, MXFP4</th><td>About 15&ndash;20&nbsp;% fewer bits.</td></tr>
-  <tr><th>vs. Lloyd-Max</th><td>Only 6&ndash;9&nbsp;% fewer bits. A non-uniform scalar 4-bit format
+  <tr><th>vs. NVFP4</th><td>The trellis reaches the same perplexity with 11&ndash;17% fewer bits.</td></tr>
+  <tr><th>vs. INT4, MXFP4</th><td>About 15&ndash;20% fewer bits.</td></tr>
+  <tr><th>vs. Lloyd-Max</th><td>Only 6&ndash;9% fewer bits. A non-uniform scalar 4-bit format
       (Lloyd-Max) with rotation, at 4.25 bits per weight, already captures most of the gain, so the
       rule fails: the trellis is not worth its decoder.</td></tr>
 </table>
